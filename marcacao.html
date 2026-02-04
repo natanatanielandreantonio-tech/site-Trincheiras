@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resumo da Reserva</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f9f9f9;
+            padding: 30px;
+        }
+        
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        td,
+        th {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        
+        th {
+            background: #2e8b57;
+            color: white;
+        }
+        
+        .codigo {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="codigo">
+        <strong>Código da Reserva:</strong> <span id="codigo"></span>
+    </div>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <td id="nome"></td>
+        </tr>
+        <tr>
+            <th>Telefone</th>
+            <td id="telefone"></td>
+        </tr>
+        <tr>
+            <th>Quarto</th>
+            <td id="quarto"></td>
+        </tr>
+        <tr>
+            <th>Tempo</th>
+            <td id="tempo"></td>
+        </tr>
+        <tr>
+            <th>Preço</th>
+            <td id="preco"></td>
+        </tr>
+    </table>
+
+    <script>
+        const dados = JSON.parse(localStorage.getItem("reserva"));
+
+        codigo.innerText = dados.codigo;
+        nome.innerText = dados.nome;
+        telefone.innerText = dados.telefone;
+        quarto.innerText = dados.quarto;
+        tempo.innerText = dados.tempo;
+        preco.innerText = dados.preco + " Kz";
+    </script>
+
+</body>
+
+</html>

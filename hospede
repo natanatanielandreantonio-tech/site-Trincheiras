@@ -1,0 +1,43 @@
+<?php include "conexao.php"; ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hóspedes</title>
+</head>
+<body>
+
+<h2>Lista de Hóspedes</h2>
+<a href="hospede_form.php">Novo Hóspede</a>
+
+<table border ="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Email</th>
+        <th>Ações</th>
+    </tr>
+
+    <?php
+    $sql = "SELECT * FROM Hospedes";
+    $res = $con->query($sql);
+
+    while ($row = $res->fetch_assoc()) {
+        echo "<tr>
+                <td>{$row['id_hospede']}</td>
+                <td>{$row['nome']}</td>
+                <td>{$row['cpf']}</td>
+                <td>{$row['email']}</td>
+                <td>
+                    <a href='hospede_form.php?id={$row['id_hospede']}'>Editar</a> |
+                    <a href='hospede_excluir.php?id={$row['id_hospede']}'>Excluir</a>
+                </td>
+              </tr>";
+    }
+    ?>
+</table>
+
+</body>
+</html>

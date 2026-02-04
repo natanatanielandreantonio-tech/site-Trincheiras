@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva de Quarto</title>
+    <link rel="stylesheet" href="alugar.css">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: white;
+        }
+        
+        .login {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h2 {
+            color: #333;
+        }
+        
+        form,
+        table {
+            background: #ddd;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        label {
+            display: block;
+            margin-top: 5px;
+        }
+        
+        input,
+        select {
+            width: 90%;
+            padding: 5px;
+            margin-top: 2px;
+        }
+        
+        button {
+            margin-top: 10px;
+            padding: 5px;
+            background: rgba(117, 6, 6, 0.804);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: red;
+            transition: 1s;
+            transform: scale(1.5);
+            transform: rotateY(45deg);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="barra">
+        <div class="logo">
+            <img src="hospedaria.png" alt="Trincheira">
+
+        </div>
+        <h1 class="nome">Hospedaria Trincheira</h1>
+        <div class="search-container">
+            <input type="text" placeholder="Pesquisar..." id="search-input">
+            <button id="search-btn">🔍</button>
+        </div>
+        <nav class="link">
+            <ul class="nav-menu">
+                <li>
+                    <a class="nav-link" href="Início.html">Início</a>
+                </li>
+
+
+                <li>
+                    <a class="nav-link" href="quarto.html">Quartos</a>
+
+                </li>
+
+                <li>
+                    <a class="nav-link" href="alugar.html">Aluguar</a>
+                </li>
+                <li>
+                    <a class="nav-link" href="contaco.html">Contactos</a>
+                </li>
+
+
+            </ul>
+        </nav>
+
+
+    </header>
+    <br><br><br><br><br>
+    <div class="login">
+
+        <form>
+            <img src="hospedaria.png" width="300px" alt="" class="im">
+            <h2>Reserva da Hospedaria</h2>
+
+            <label>Nome do Cliente</label>
+            <input id="nome" type="text" required>
+
+            <label>Telefone (Angola)</label>
+            <input id="telefone" type="tel" placeholder="9XX XXX XXX" required>
+
+            <label>Tipo de Quarto</label>
+            <select id="quarto" onchange="atualizarTempos()">
+    <option value="">Selecione</option>
+    <option value="Normal">Normal</option>
+    <option value="VIP">VIP</option>
+</select>
+
+            <label>Tempo de Estadia</label>
+            <select id="tempo"></select>
+
+            <p><strong>Preço:</strong> <span id="preco">0</span> Kz</p>
+
+            <button onclick="guardar()">Confirmar</button></form>
+    </div>
+    <br><br><br>
+    <script>
+        const precos = {
+            Normal: {
+                "1 Hora": 4000,
+                "2 Horas": 6000,
+                "Diária (6h às 8h)": 10000,
+                "24 Horas": 12000
+            },
+            VIP: {
+                "1 Hora": 5000,
+                "2 Horas": 7000,
+                "Diária (6h às 18h)": 12000,
+                "Noite (22h às 8h)": 12000,
+                "24 Horas": 17000
+            }
+        };
+
+        function atualizarTempos() {
+            const quarto = document.getElementById("quarto").value;
+            const tempo = document.getElementById("tempo");
+            tempo.innerHTML = "";
+
+            for (let t in precos[quarto]) {
+                let opt = document.createElement("option");
+                opt.value = t;
+                opt.text = t;
+                tempo.add(opt);
+            }
+
+            tempo.onchange = () => {
+                document.getElementById("preco").innerText = precos[quarto][tempo.value];
+            };
+        }
+
+        function gerarCodigo() {
+            return "HSP-" + Math.floor(Math.random() * 100000);
+        }
+
+        function guardar() {
+            const dados = {
+                codigo: gerarCodigo(),
+                nome: nome.value,
+                telefone: telefone.value,
+                quarto: quarto.value,
+                tempo: tempo.value,
+                preco: preco.innerText
+            };
+
+            localStorage.setItem("reserva", JSON.stringify(dados));
+            window.location.href = "tabela.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pagamento de Quarto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #333;
+        }
+        
+        form,
+        table {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #218838;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Reserva e Pagamento de Quarto</h2>
+
+    <form id="reservaForm">
+        <label>Nome:</label>
+        <input type="text" id="nome" required>
+
+        <label>Telefone:</label>
+        <input type="tel" id="telefone" required>
+
+        <label>Hora da Agenda:</label>
+        <input type="time" id="hora" required>
+
+        <label>Tempo de Permanência (horas/dias):</label>
+        <input type="number" id="tempo" min="1" required>
+
+        <label>Tipo de Quarto:</label>
+        <select id="tipoQuarto" required>
+        <option value="">Selecione...</option>
+        <option value="Normal (4)">Normal (4)</option>
+        <option value="VIP (2)">VIP (2)</option>
+    </select>
+
+        <label>Banco para Pagamento:</label>
+        <select id="banco" required>
+        <option value="">Selecione...</option>
+        <option value="BAI">BAI</option>
+        <option value="BFA">BFA</option>
+        <option value="ATLANTICO">ATLANTICO</option>
+    </select>
+
+        <button type="submit">Confirmar Reserva</button>
+    </form>
+
+    <table id="tabelaReservas" style="display:none;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Hora</th>
+                <th>Tempo (h/d)</th>
+                <th>Tipo de Quarto</th>
+                <th>Banco</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        document.getElementById("reservaForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let nome = document.getElementById("nome").value;
+            let telefone = document.getElementById("telefone").value;
+            let hora = document.getElementById("hora").value;
+            let tempo = document.getElementById("tempo").value;
+            let tipoQuarto = document.getElementById("tipoQuarto").value;
+            let banco = document.getElementById("banco").value;
+
+            let tabela = document.getElementById("tabelaReservas");
+            let corpo = tabela.querySelector("tbody");
+
+            let novaLinha = `<tr>
+        <td>${nome}</td>
+        <td>${telefone}</td>
+        <td>${hora/dias}</td>
+        <td>${tempo}</td>
+        <td>${tipoQuarto}</td>
+        <td>${banco}</td>
+    </tr>`;
+
+            corpo.innerHTML += novaLinha;
+            tabela.style.display = "table";
+
+            document.getElementById("reservaForm").reset();
+        });
+    </script>
+
+</html>
